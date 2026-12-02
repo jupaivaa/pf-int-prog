@@ -11,3 +11,45 @@
 # carregar dados():
 # nota_audio(): - aqui vai dizer uma nota de 1 - 5 estrelas como mínimo e máximo. Se for >4, adiciona como favorito. (fz notas assim, ex: 3,4; 4,5)
 # criar_playlist(): - Talvez?
+import csv
+
+
+def gerar_id():
+    ultimo_id = 0
+    
+    with open("dados/audios.csv", "r", newline="") as arq:
+        leitor = csv.reader(arq)
+        
+        contador = 0
+        
+        for linha in leitor:
+            if contador == 0:
+                contador += 1
+            else:
+                if int(linha[0]) > ultimo_id:
+                    ultimo_id = int(linha[0])
+                
+                contador += 1
+    return ultimo_id + 1
+
+
+def cadastrar_audio():
+    titulo = input("Digite o título da música: ")
+    artista = input("Digite o artista: ")
+    genero = input("Digite o gênero: ")
+    duracao = input("Digite a duração da música (ex: 3:24): ")
+    nota = float(input("Dê uma nota de 1 a 5 estrelas (notas >= 4.5 são favoritas): "))
+    formato = input("Digite o formato do arquivo de áudio (ex: mp3, wav, etc.): ")
+
+    if nota >= 4.5:
+        favorito = "Sim"
+    else:
+        favorito = "Não"
+
+    audio = [titulo, artista, genero, formato, duracao, nota, favorito]
+
+    with open("dados/audios.csv", "a", newline="") as arq:
+        escritor = csv.writer(arq)
+        escritor.writerow(audio)
+
+
