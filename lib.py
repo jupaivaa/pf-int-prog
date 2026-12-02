@@ -10,3 +10,4 @@
 # salvar_dados():
 # carregar dados():
 # nota_audio(): - aqui vai dizer uma nota de 1 - 5 estrelas como mínimo e máximo. Se for >4, adiciona como favorito. (fz notas assim, ex: 3,4; 4,5)
+# criar_playlist(): - Talvez?
