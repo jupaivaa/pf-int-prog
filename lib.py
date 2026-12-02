@@ -34,6 +34,8 @@ def gerar_id():
 
 
 def cadastrar_audio():
+    id_audio = gerar_id()
+    
     titulo = input("Digite o título da música: ")
     artista = input("Digite o artista: ")
     genero = input("Digite o gênero: ")
@@ -45,8 +47,9 @@ def cadastrar_audio():
         favorito = "Sim"
     else:
         favorito = "Não"
+        
 
-    audio = [titulo, artista, genero, formato, duracao, nota, favorito]
+    audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito]
 
     with open("dados/audios.csv", "a", newline="") as arq:
         escritor = csv.writer(arq)
