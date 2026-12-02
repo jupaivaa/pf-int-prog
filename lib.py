@@ -1,0 +1,1 @@
+#as funções ficam aq (cadastro, pesquisa, exclusão, download) e vão ser importadas no main.py 
