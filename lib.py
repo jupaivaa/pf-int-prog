@@ -56,3 +56,21 @@ def cadastrar_audio():
         escritor.writerow(audio)
 
 
+def listar_audios():
+    with open("dados/audios.csv", "r", newline="") as arq:
+        leitor = csv.reader(arq)
+        
+        contador = 0
+        print("=========== BIBLIOTECA DE ÁUDIOS ===========")
+        print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito")
+        print("---------------------------------------------")
+        
+        for linha in leitor:
+            if contador == 0:
+                contador += 1
+        else:
+            print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7])
+            contador += 1
+
+        if contador == 1:
+            print("Nenhum áudio cadastrado.")
