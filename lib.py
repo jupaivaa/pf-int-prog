@@ -75,12 +75,15 @@ def listar_audios():
         if contador == 1:
             print("Nenhum áudio cadastrado.")
             
-def pesquisar_audio():
 
+def pesquisar_audio():
     titulo_pesquisa = input("Digite o título da música que deseja pesquisar: ")
+
     with open("dados/audios.csv", "r", newline="") as arq:
         leitor = csv.reader(arq)
         contador = 0
+        encontrado = False
+
         for linha in leitor:
             if contador == 0:
                 contador += 1
@@ -90,6 +93,11 @@ def pesquisar_audio():
                     print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito")
                     print("---------------------------------------------")
                     print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7])
+
+                    encontrado = True
                     break
-        else:
+
+                contador += 1
+
+        if encontrado == False:
             print("Áudio não encontrado.")
