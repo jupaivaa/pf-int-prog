@@ -1,19 +1,31 @@
-#as funções ficam aq (cadastro, pesquisa, exclusão, download) e vão ser importadas no main.py 
-
-#NOTAS DE PLANEJAMENTO /// Serão excluídas em breve!
-# menu_principal():
-# baixar_audio():
-# listar_audios():
-# pesquisar_audio()
-# editar_audio()
-# excluir_audio():
-# salvar_dados():
-# carregar dados():
-# nota_audio(): - aqui vai dizer uma nota de 1 - 5 estrelas como mínimo e máximo. Se for >4, adiciona como favorito. (fz notas assim, ex: 3,4; 4,5)
-# criar_playlist(): - Talvez?
+import os
+import subprocess
 import csv
 
 
+
+def carregar_dados():
+    if not os.path.exists("dados/audios.csv"):
+        with open ("dados/audios.csv", "w", newline="") as arq:
+            escritor = csv.writer(arq)
+            escritor.writerow(["ID", "Titulo", "Artista", "Genero", "Formato", "Duracao", "Nota", "Favorito", "Arquivo"])
+    audios = []
+    with open("dados/audios.csv", "r", newline="") as arq:
+        leitor = csv.reader(arq)
+        
+        for linha in leitor:
+            if len(linha) == 8:
+                linha.append("")
+            
+            audios.append(linha)
+    return audios
+
+
+def salvar_dados(audios):
+    with open("dados/audios.csv", "w", newline="") as arq:
+        escritor = csv.writer(arq)
+        escritor.writerows(audios)
+        
 def gerar_id():
     ultimo_id = 0
     
