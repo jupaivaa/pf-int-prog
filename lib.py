@@ -101,3 +101,51 @@ def pesquisar_audio():
 
         if encontrado == False:
             print("Áudio não encontrado.")
+            
+def editar_audio():
+    id_pesquisa = input("Digite o ID do áudio que deseja editar: ")
+    encontrado = False
+    audios = []
+
+    with open("dados/audios.csv", "r", newline="") as arq:
+        leitor = csv.reader(arq)
+
+        contador = 0
+        for linha in leitor:
+            audios.append(linha)
+
+            if contador == 0:
+                contador += 1
+            else:
+                if linha[0] == id_pesquisa:
+                    posicao = contador
+                    encontrado = True
+
+                contador += 1
+
+        if encontrado == False:
+            print("Áudio não encontrado.")
+
+        if encontrado == True:
+            print("Áudio encontrado! Digite os novos dados:")
+
+            titulo = input("Novo título: ")
+            artista = input("Novo artista: ")
+            genero = input("Novo gênero: ")
+            duracao = input("Nova duração (ex: 3:24): ")
+            nota = float(input("Nova nota (1 a 5): "))
+            formato = input("Novo formato: ")
+
+            if nota >= 4.5:
+                favorito = "Sim"
+            else:
+                favorito = "Não"
+
+            audios[posicao] = [id_pesquisa, titulo, artista, genero, formato, duracao, nota, favorito]
+
+    if encontrado == True:
+        with open("dados/audios.csv", "w", newline="") as arq:
+            escritor = csv.writer(arq)
+            escritor.writerows(audios)
+
+        print("Áudio editado com sucesso!")
