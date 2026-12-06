@@ -27,21 +27,19 @@ def salvar_dados(audios):
         escritor.writerows(audios)
         
 def gerar_id():
+    audios = carregar_dados()
     ultimo_id = 0
+    contador = 0
     
-    with open("dados/audios.csv", "r", newline="") as arq:
-        leitor = csv.reader(arq)
         
-        contador = 0
-        
-        for linha in leitor:
-            if contador == 0:
-                contador += 1
-            else:
-                if int(linha[0]) > ultimo_id:
-                    ultimo_id = int(linha[0])
+    for linha in audios:
+        if contador == 0:
+            contador += 1
+        else:
+            if int(linha[0]) > ultimo_id:
+                ultimo_id = int(linha[0])
                 
-                contador += 1
+            contador += 1
     return ultimo_id + 1
 
 
@@ -60,6 +58,7 @@ def cadastrar_audio():
     else:
         favorito = "Não"
         
+    
 
     audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito]
 
