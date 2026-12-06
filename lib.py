@@ -56,9 +56,9 @@ def cadastrar_audio():
     else:
         favorito = "Não"
         
-    
+    arquivo = ""
 
-    audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito]
+    audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
 
     with open("dados/audios.csv", "a", newline="") as arq:
         escritor = csv.writer(arq)
@@ -69,7 +69,7 @@ def listar_audios():
     audios = carregar_dados()
 
     print("=========== BIBLIOTECA DE ÁUDIOS ===========")
-    print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito")
+    print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito | Arquivo")
     print("---------------------------------------------")
     
     contador = 0
@@ -77,7 +77,7 @@ def listar_audios():
         if contador == 0:
             contador += 1
         else:
-            print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7])
+            print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7], "|", linha[8])
             contador += 1
 
     if contador == 1:
@@ -92,9 +92,9 @@ def pesquisar_audio():
     for linha in audios:
         if linha[0] != "ID" and linha[1].upper() == titulo_pesquisa.upper():
             print("Áudio encontrado:")
-            print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito")
+            print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito | Arquivo")
             print("---------------------------------------------")
-            print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7])
+            print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7], "|", linha[8])
             encontrado = True
 
         if encontrado == False:
@@ -103,47 +103,47 @@ def pesquisar_audio():
 def editar_audio():
     id_pesquisa = input("Digite o ID do áudio que deseja editar: ")
     encontrado = False
-    audios = []
-
-    with open("dados/audios.csv", "r", newline="") as arq:
-        leitor = csv.reader(arq)
-
-        contador = 0
-        for linha in leitor:
-            audios.append(linha)
-
-            if contador == 0:
-                contador += 1
+    audios = carregar_dados()
+    contador = 0
+    
+    for linha in audios:
+        if contador == 0:
+            contador += 1
+        else:
+            if linha[0] == id_pesquisa:
+                posicao = contador
+                encontrado = True
+            contador += 1
+    if encontrado == False:
+        print("Áudio não encontrado.")
+    else:
+        print("Áudio encontrado! Digite os novos dados:")
+        titulo = input("Novo título: ") 
+        artista = input("Novo artista: ")
+        genero = input("Novo gênero: ")
+        formato = input("Novo formato:  ")
+        duracao = input("Nova duração: ")
+        nota = float(input("Nova nota: "))
+        
+        if nota >= 4.5:
+            favorito = "Sim"
+        else:
+            favorito = "Não"
+            
+        arquivo = audios[posicao][8]
+        formato_antigo = audios[posicao][4]
+        
+        if arquivo != "" and formato != formato_antigo:
+            novo_arquivo = "audios/audio_" + id_pesquisa + "." + formato
+            
+            resultado = subprocess.run(["ffmpeg", "-i", arquivo, novo_arquivo])
+            if resultado.returncode == 0:
+                os.remove(arquivo)
+                arquivo = novo_arquivo
             else:
-                if linha[0] == id_pesquisa:
-                    posicao = contador
-                    encontrado = True
-
-                contador += 1
-
-        if encontrado == False:
-            print("Áudio não encontrado.")
-
-        if encontrado == True:
-            print("Áudio encontrado! Digite os novos dados:")
-
-            titulo = input("Novo título: ")
-            artista = input("Novo artista: ")
-            genero = input("Novo gênero: ")
-            duracao = input("Nova duração (ex: 3:24): ")
-            nota = float(input("Nova nota (1 a 5): "))
-            formato = input("Novo formato: ")
-
-            if nota >= 4.5:
-                favorito = "Sim"
-            else:
-                favorito = "Não"
-
-            audios[posicao] = [id_pesquisa, titulo, artista, genero, formato, duracao, nota, favorito]
-
-    if encontrado == True:
-        with open("dados/audios.csv", "w", newline="") as arq:
-            escritor = csv.writer(arq)
-            escritor.writerows(audios)
-
+                print("Não foi possível converter o arquivo de áudio. Formato antigo mantidp.")
+                formato = formato_antigo
+        
+        audios[posicao] = [id_pesquisa, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
+        salvar_dados(audios)
         print("Áudio editado com sucesso!")
