@@ -1,8 +1,7 @@
-import os
+import os 
 import subprocess
 import csv
-
-
+#deus proteja esse código, q essa bomba funcione mds
 
 def carregar_dados():
     if not os.path.exists("dados/audios.csv"):
@@ -31,7 +30,6 @@ def gerar_id():
     ultimo_id = 0
     contador = 0
     
-        
     for linha in audios:
         if contador == 0:
             contador += 1
