@@ -179,4 +179,13 @@ def baixar_audio():
     return "tá em andamento viu demetrios, nao zera minha nota ainda pfv obg"
 def criar_playlist():
     nome_playlist = input("Digite o nome da playlist:")
-    
+def listar_playlists():
+    return "tô salvando aqui só, calmai"
+def add_audio_playlist():
+    return "."
+def remover_audio_playlist():
+    return "."
+def excluir_playlist():
+    return "."
+def carregar_playlists():
+    return "."#aqui é o mesmo babado do carregar audios
