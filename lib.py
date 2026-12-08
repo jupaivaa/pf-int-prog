@@ -70,7 +70,7 @@ def listar_audios():
 
     print("=========== BIBLIOTECA DE ÁUDIOS ===========")
     print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito | Arquivo")
-    print("---------------------------------------------")
+    print("-----//-----~-----//-----~-----//-----~-----//-----~-----//-----")
     
     contador = 0
     for linha in audios:
@@ -93,7 +93,7 @@ def pesquisar_audio():
         if linha[0] != "ID" and linha[1].upper() == titulo_pesquisa.upper():
             print("Áudio encontrado:")
             print("ID | Título | Artista | Gênero | Formato | Duração | Nota | Favorito | Arquivo")
-            print("---------------------------------------------")
+            print("-----//-----~-----//-----~-----//-----~-----//-----~-----//-----")
             print(linha[0], "|", linha[1], "|", linha[2], "|", linha[3], "|", linha[4], "|", linha[5], "|", linha[6], "|", linha[7], "|", linha[8])
             encontrado = True
 
@@ -177,15 +177,53 @@ def excluir_audio():
 def baixar_audio():
     #fazer dps, tenho q pesquisar mais como integrar o yt-dlp aqui
     return "tá em andamento viu demetrios, nao zera minha nota ainda pfv obg"
+
+def carregar_playlists(): #aq ela abre e transforma as linha em matriz
+    if not os.path.exists("dados/playlists.csv"):
+        with open("dados/playlists.csv", "w", newline ="") as arq:
+            escritor = csv.writer(arq)
+            escritor.writerow(["nome_playlist", "id_audio"])
+    playlists = []
+    
+    with open("dados/playlists.csv", "r", newline="") as arq:
+        leitor = csv.reader(arq)
+        
+        for linha in leitor:
+            playlists.append(linha)
+            
+    return playlists
+
+
+def salvar_playlists(playlists): #aq ela tá gravando tudo, a matriz q ela recebeu no csv viu lesada
+    with open("dados/playlists.csv", "w", newline="") as arq:
+        escritor = csv.writer(arq)
+        escritor.writerows(playlists)
+        
 def criar_playlist():
-    nome_playlist = input("Digite o nome da playlist:")
+    nome = input("Digite o nome da playlist: ")
+    playlists = carregar_playlists()
+    encontrado = False
+    
+    for linha in playlists:
+        if linha[0] == nome:
+            encontrado = True
+            
+    if encontrado == True:
+        print("Já existe uma playlist com esse nome! Presta atenção!")
+    else:
+        playlist = [nome, ""]
+        playlists.append(playlist)
+        salvar_playlists(playlists)
+        print("Playlist criada com sucesso!")
+        
+        
 def listar_playlists():
+    playlists = carregar_playlists()
+    audios = carregar_dados()
+    contador = 0
+    print("=========== MINHAS PLAYLISTS ===========")
+    print("-----//-----~-----//-----~-----//-----~-----//-----")
+    
     return "tô salvando aqui só, calmai"
-def add_audio_playlist():
-    return "."
-def remover_audio_playlist():
-    return "."
-def excluir_playlist():
-    return "."
-def carregar_playlists():
-    return "."#aqui é o mesmo babado do carregar audios
+
+criar_playlist() #funciona bixo véi 
