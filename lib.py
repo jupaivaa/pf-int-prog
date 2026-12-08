@@ -56,7 +56,7 @@ def cadastrar_audio():
     else:
         favorito = "Não"
         
-    arquivo = ""
+    arquivo = ""  #esse cara aq ta com string vazia pq o
 
     audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
 
@@ -133,7 +133,7 @@ def editar_audio():
         arquivo = audios[posicao][8]
         formato_antigo = audios[posicao][4]
         
-        if arquivo != "" and formato != formato_antigo:
+        if arquivo != "" and formato != formato_antigo:  #mariajuliapaivaalexandre pplmrds se lembre que esse "if arquivo != "" "" é pra não tentar converter arquivo se ele não existir
             novo_arquivo = "audios/audio_" + id_pesquisa + "." + formato
             
             resultado = subprocess.run(["ffmpeg", "-i", arquivo, novo_arquivo])
@@ -147,3 +147,36 @@ def editar_audio():
         audios[posicao] = [id_pesquisa, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
         salvar_dados(audios)
         print("Áudio editado com sucesso!")
+        
+#função de excluir áudio, criar playlist/pasta, e talvez outra se tallys sugerir. Próxima a ser criada tem que ser a de excluir!!
+
+def excluir_audio():
+    id_pesquisa = input("Digite o ID do áudio que deseja excluir: ")
+    audios = carregar_dados()
+    encontrado = False
+    contador = 0
+    
+    for linha in audios:
+        if contador == 0:
+            contador += 1
+        else:
+            if linha[0] == id_pesquisa:
+                posicao = contador
+                encontrado = True
+            contador += 1
+    if encontrado == False:
+        print("Áudio não encontrado.")
+    else:
+        arquivo = audios[posicao][8]
+        if arquivo != "" and os.path.exists(arquivo):
+            os.remove(arquivo)
+        audios.pop(posicao)
+        salvar_dados(audios)
+        print("Áudio excluído com sucesso!")
+
+def baixar_audio():
+    #fazer dps, tenho q pesquisar mais como integrar o yt-dlp aqui
+    return "tá em andamento viu demetrios, nao zera minha nota ainda pfv obg"
+def criar_playlist():
+    nome_playlist = input("Digite o nome da playlist:")
+    
