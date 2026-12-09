@@ -40,6 +40,19 @@ def gerar_id():
             contador += 1
     return ultimo_id + 1
 
+def registrar_audio(id_audio, titulo, artista, genero, formato, duracao, nota, arquivo):
+
+    if nota >= 4.5:
+        favorito = "Sim"
+    else:
+        favorito = "Nao"
+
+    audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
+
+    audios = carregar_dados()
+    audios.append(audio)
+    salvar_dados(audios)
+
 
 def cadastrar_audio():
     id_audio = gerar_id()
@@ -178,6 +191,16 @@ def baixar_audio():
     #fazer dps, tenho q pesquisar mais como integrar o yt-dlp aqui
     return "tá em andamento viu demetrios, nao zera minha nota ainda pfv obg"
 
+
+
+
+
+
+
+
+
+
+#--------------------PLAYLISTS!!-------------------- #
 def carregar_playlists(): #aq ela abre e transforma as linha em matriz
     if not os.path.exists("dados/playlists.csv"):
         with open("dados/playlists.csv", "w", newline ="") as arq:
@@ -223,7 +246,30 @@ def listar_playlists():
     contador = 0
     print("=========== MINHAS PLAYLISTS ===========")
     print("-----//-----~-----//-----~-----//-----~-----//-----")
-    
+    for linha in playlists:
+        if contador == 0:
+            contador += 1
+        else:
+            nome = linha[0] #isso aq é o nome da playlist viu n é de musica nao
+            id_audio = linha[1] #id do audio da linha
+            print("\nPlaylist:", nome)
+            
+            encontrou_audio = False
+            for audio in audios:
+                if audio[0] == id_audio:
+                    print("-", audio[1])
+                    encontrou_audio = True
+            if encontrou_audio == False:
+                print("Nenhum áudio nessa playlist.")
     return "tô salvando aqui só, calmai"
 
 criar_playlist() #funciona bixo véi 
+
+def adicionar_audioplay():
+    audios = carregar_dados()
+    playlists = carregar_playlists()
+    return "salvandooo"
+
+
+
+    
