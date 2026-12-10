@@ -332,3 +332,37 @@ def add_audioplay():
         playlists_atualizadas.append([nome, id_audio])
         salvar_playlists(playlists_atualizadas)
         print("Áudio adicionado a playlist!")
+        
+def retirar_audioplay():
+    nome = input("Digite o nome da playlist: ")
+    id_audio = input("Digite o ID do audio que deseja retirar: ")
+    playlists = carregar_playlists
+    encontrou_playlist = False
+    encontrou_audio = False
+    
+    for linha in playlists:
+        if linha[0] == nome:
+            encontrou_playlist = True
+        if linha [0] == nome and linha[1] == id_audio:
+            encontrou_audio = True
+    if encontrou_playlist == False:
+        print("Playlist não encontrada.")
+    elif encontrou_audio == False:
+        print("Esse áudio não está na playlist.")
+    else:
+        playlists_atualizadas = []
+        for linha in playlists:
+            if linha[0] == "nome_playlist":
+                playlists_atualizadas.append(linha)
+            elif linha[0] != nome or linha[1] != id_audio:
+                playlists_atualizadas.append(linha)
+        resta_audio = False  #essa var é pra verificar se ainda existe algum áudio restante na playlist
+        for linha in playlists_atualizadas:
+            if linha[0] == nome and linha[1] != "":
+                resta_audio = True
+        if resta_audio == False:
+            playlists_atualizadas.append([nome, ""])
+        
+        salvar_playlists(playlists_atualizadas)
+        print("Áudio retirado da playlist!")
+        
