@@ -304,7 +304,7 @@ def add_audioplay():
             encontrou_playlist = True
     if encontrou_playlist == False:
         print("Playlist não encontrada.")
-
+        return
     id_audio = input("Digite o ID do áudio que deseja adicionar: ")
     
     encontrou_audio = False
@@ -313,8 +313,8 @@ def add_audioplay():
             encontrou_audio = True
     
     if encontrou_audio == False:
-        print("Áudio não encontrado.")
-        
+        print("Áudio não encontrado.")  
+        return
     repetido = False
     
     for linha in playlists:
@@ -323,4 +323,12 @@ def add_audioplay():
     if repetido == True:
         print("Esse áudio já está na playlist.")
     else:
-        print("vou endoidar é 3 da manhã já")
+        playlists_atualizadas = []
+        for linha in playlists:
+            if linha[0] == "nome_playlist":
+                playlists_atualizadas.append(linha)
+            elif linha[0] != nome or linha[1] != "":
+                playlists_atualizadas.append(linha)
+        playlists_atualizadas.append([nome, id_audio])
+        salvar_playlists(playlists_atualizadas)
+        print("Áudio adicionado a playlist!")
