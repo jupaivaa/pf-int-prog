@@ -50,12 +50,54 @@ def registrar_audio(id_audio, titulo, artista, genero, formato, duracao, nota, a
     novo_audio = [str(id_audio), titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
 
     audios = carregar_dados()
-    audios.append(audio)
+    audios.append(novo_audio)
     salvar_dados(audios)
 
 
-
-
+def baixar_audio():
+    link = input("Digite o link do áudio que deseja baixar: ")
+    formatos = ["mp3", "wav", "m4a", "flac", "opus"]
+    print("Formatos disponíveis: ")
+    print("1 - MP3\n2 - WAV\n3 - M4A\n4 - FLAC\n5 - OPUS")
+    
+    opcao = input("Escolha o formato: ")
+    
+    while opcao not in ["1", "2", "3", "4", "5"]:
+        
+        print("Opção inválida! Tente novamente.")
+        opcao = input("Escolha o formato: ")
+    
+    formato = formatos[int(opcao) - 1]
+    if not os.path.exists("audios"):
+        os.mkdir("audios")
+    id_audio = gerar_id()
+    caminho = "audios/audio_" + str(id_audio) + ".%(ext)s"
+    
+    resultado = subprocess.run(["yt-dlp", "-x", "--audio-format", formato, "-o", caminho, link])
+    if resultado.returncode != 0:
+        print("Não foi possível baixar o áudio.")
+    
+    arquivo = "audios/audio_" + str(id_audio) + "." + formato
+    if not os.path.exists(arquivo):
+        print("O arquivo não foi encontrado após download.")
+    
+    print("Download concluído com sucesso!")
+    
+    titulo = input("Digite o titulo: ")
+    artista = input("Digite o artista: ")
+    genero = input("Digite o genero: ")
+    duracao = input("Digite a duracao (ex: 3:24): ")
+    nota = float(input("Digite uma nota de 1 a 5: "))
+    
+    while nota < 1 or nota > 5:
+        print("Nota inválida! Digite omente números de 1 a 5. ")
+        nota = float(input("Nova nota de 1 a 5: "))
+    
+    registrar_audio(id_audio, titulo, artista, genero, formato, duracao, nota, arquivo)
+    print("Áudio registrado com sucesso!")
+        
+        
+        
 def listar_audios():
     audios = carregar_dados()
 
@@ -171,17 +213,13 @@ def excluir_audio():
         playlists_atualizadas = []
         
         for linha in playlists:
-            if linha[0] == "nome_playlist"
+            if linha[0] == "nome_playlist":
                 playlists_atualizadas.append(linha)
             elif linha [1] != id_pesquisa:
                 playlists_atualizadas.append(linha)
             
         salvar_playlists(playlists_atualizadas)
         print("Áudio excluído com sucesso!")
-
-def baixar_audio():
-    #fazer dps, tenho q pesquisar mais como integrar o yt-dlp aqui
-    return "tá em andamento viu demetrios, nao zera minha nota ainda pfv obg"
 
 
 
@@ -209,10 +247,13 @@ def carregar_playlists(): #aq ela abre e transforma as linha em matriz
     return playlists
 
 
+
 def salvar_playlists(playlists): #aq ela tá gravando tudo, a matriz q ela recebeu no csv viu lesada
     with open("dados/playlists.csv", "w", newline="") as arq:
         escritor = csv.writer(arq)
         escritor.writerows(playlists)
+        
+        
         
 def criar_playlist():
     nome = input("Digite o nome da playlist: ")
