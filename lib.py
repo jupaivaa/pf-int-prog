@@ -365,4 +365,23 @@ def retirar_audioplay():
         
         salvar_playlists(playlists_atualizadas)
         print("Áudio retirado da playlist!")
-        
+
+def excluir_playlist():
+    nome = input("Digite o nome da playlist que deseja excluir: ")
+    playlists = carregar_playlists()
+    encontrou = False
+    playlists_atualizadas = []
+    
+    for linha in playlists:
+        if linha[0] == "nome_playlist":
+            playlists_atualizadas.append(linha) #tá mantendo o cabeçalho do csv
+        elif linha[0] == nome:
+            encontrou = True
+        else:
+            playlists_atualizadas.append(linha)
+            
+    if encontrou == False:
+        print("Playlist não encontrada. ")
+    else:
+        salvar_playlists(playlists_atualizadas)
+        print("Playlist excluída com sucesso!")
