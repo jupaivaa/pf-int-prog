@@ -27,18 +27,18 @@ def salvar_dados(audios):
         
 def gerar_id():
     audios = carregar_dados()
-    ultimo_id = 0
+    maior_id = 0
     contador = 0
     
     for linha in audios:
         if contador == 0:
             contador += 1
         else:
-            if int(linha[0]) > ultimo_id:
-                ultimo_id = int(linha[0])
+            if int(linha[0]) > maior_id:
+                maior_id = int(linha[0])
                 
             contador += 1
-    return ultimo_id + 1
+    return maior_id + 1
 
 def registrar_audio(id_audio, titulo, artista, genero, formato, duracao, nota, arquivo):
 
@@ -47,35 +47,13 @@ def registrar_audio(id_audio, titulo, artista, genero, formato, duracao, nota, a
     else:
         favorito = "Nao"
 
-    audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
+    novo_audio = [str(id_audio), titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
 
     audios = carregar_dados()
     audios.append(audio)
     salvar_dados(audios)
 
 
-def cadastrar_audio():
-    id_audio = gerar_id()
-    
-    titulo = input("Digite o título da música: ")
-    artista = input("Digite o artista: ")
-    genero = input("Digite o gênero: ")
-    duracao = input("Digite a duração da música (ex: 3:24): ")
-    nota = float(input("Dê uma nota de 1 a 5 estrelas (notas >= 4.5 são favoritas): "))
-    formato = input("Digite o formato do arquivo de áudio (ex: mp3, wav, etc.): ")
-
-    if nota >= 4.5:
-        favorito = "Sim"
-    else:
-        favorito = "Não"
-        
-    arquivo = ""  #esse cara aq ta com string vazia pq o
-
-    audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
-
-    with open("dados/audios.csv", "a", newline="") as arq:
-        escritor = csv.writer(arq)
-        escritor.writerow(audio)
 
 
 def listar_audios():
@@ -136,8 +114,12 @@ def editar_audio():
         genero = input("Novo gênero: ")
         formato = input("Novo formato:  ")
         duracao = input("Nova duração: ")
-        nota = float(input("Nova nota: "))
+        nota = float(input("Nova nota de 1 a 5: "))
         
+        while nota < 1 or nota > 5:
+            print("Nota inválida! Digite omente números de 1 a 5. ")
+            nota = float(input("Nova nota de 1 a 5: "))
+            
         if nota >= 4.5:
             favorito = "Sim"
         else:
@@ -185,6 +167,16 @@ def excluir_audio():
             os.remove(arquivo)
         audios.pop(posicao)
         salvar_dados(audios)
+        playlists = carregar_playlists()
+        playlists_atualizadas = []
+        
+        for linha in playlists:
+            if linha[0] == "nome_playlist"
+                playlists_atualizadas.append(linha)
+            elif linha [1] != id_pesquisa:
+                playlists_atualizadas.append(linha)
+            
+        salvar_playlists(playlists_atualizadas)
         print("Áudio excluído com sucesso!")
 
 def baixar_audio():
@@ -271,5 +263,36 @@ def adicionar_audioplay():
     return "salvandooo"
 
 
+
+
+
+
+
+
+
+
+
+# def cadastrar_audio():
+    #id_audio = gerar_id()
+    
+    #titulo = input("Digite o título da música: ")
+    #artista = input("Digite o artista: ")
+    #genero = input("Digite o gênero: ")
+    #duracao = input("Digite a duração da música (ex: 3:24): ")
+    #nota = float(input("Dê uma nota de 1 a 5 estrelas (notas >= 4.5 são favoritas): "))
+    #formato = input("Digite o formato do arquivo de áudio (ex: mp3, wav, etc.): ")
+
+    #if nota >= 4.5:
+        #favorito = "Sim"
+    #else:
+        #favorito = "Não"
+        
+    #arquivo = ""  #esse cara aq ta com string vazia pq o
+
+    #audio = [id_audio, titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
+
+    #with open("dados/audios.csv", "a", newline="") as arq:
+        #escritor = csv.writer(arq)
+        #escritor.writerow(audio)
 
     
