@@ -45,7 +45,7 @@ def registrar_audio(id_audio, titulo, artista, genero, formato, duracao, nota, a
     if nota >= 4.5:
         favorito = "Sim"
     else:
-        favorito = "Nao"
+        favorito = "Não"
 
     novo_audio = [str(id_audio), titulo, artista, genero, formato, duracao, nota, favorito, arquivo]
 
@@ -175,7 +175,7 @@ def editar_audio():
         if arquivo != "" and formato != formato_antigo:  #mariajuliapaivaalexandre pplmrds se lembre que esse "if arquivo != "" "" é pra não tentar converter arquivo se ele não existir
             novo_arquivo = "audios/audio_" + id_pesquisa + "." + formato
             
-            resultado = subprocess.run(["ffmpeg", "-y" "-i", arquivo, novo_arquivo])
+            resultado = subprocess.run(["ffmpeg", "-y", "-i", arquivo, novo_arquivo])
             if resultado.returncode == 0:
                 os.remove(arquivo)
                 arquivo = novo_arquivo
@@ -298,7 +298,7 @@ def listar_playlists():
 def add_audioplay():
     audios = carregar_dados()
     playlists = carregar_playlists()
-    nome = input("Digite o nome da playlist: ")
+    nome = input("Digite o nome da playlist: ").lower()
     encontrou_playlist = False
     for linha in playlists:
         if linha[0] == nome:
@@ -336,7 +336,7 @@ def add_audioplay():
         
         
 def retirar_audioplay():
-    nome = input("Digite o nome da playlist: ")
+    nome = input("Digite o nome da playlist: ").lower()
     id_audio = input("Digite o ID do audio que deseja retirar: ")
     playlists = carregar_playlists()
     encontrou_playlist = False
@@ -370,7 +370,7 @@ def retirar_audioplay():
 
 
 def excluir_playlist():
-    nome = input("Digite o nome da playlist que deseja excluir: ")
+    nome = input("Digite o nome da playlist que deseja excluir: ").lower()
     playlists = carregar_playlists()
     encontrou = False
     playlists_atualizadas = []
