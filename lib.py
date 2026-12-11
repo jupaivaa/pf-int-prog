@@ -76,13 +76,13 @@ def baixar_audio():
     resultado = subprocess.run(["yt-dlp", "-x", "--audio-format", formato, "-o", caminho, link])
     if resultado.returncode != 0:
         print("Não foi possível baixar o áudio.")
-    
+        return
     
     
     arquivo = "audios/audio_" + str(id_audio) + "." + formato
     if not os.path.exists(arquivo):
         print("O arquivo não foi encontrado após download.")
-    
+        return #esses returns "vazios" servem para a função terminar imediatamente e não ficar rodando infinitamente procurando ou registrando algo q n existe ok
     print("Download concluído com sucesso!")
     
     titulo = input("Digite o titulo: ")
@@ -175,7 +175,7 @@ def editar_audio():
         if arquivo != "" and formato != formato_antigo:  #mariajuliapaivaalexandre pplmrds se lembre que esse "if arquivo != "" "" é pra não tentar converter arquivo se ele não existir
             novo_arquivo = "audios/audio_" + id_pesquisa + "." + formato
             
-            resultado = subprocess.run(["ffmpeg", "-i", arquivo, novo_arquivo])
+            resultado = subprocess.run(["ffmpeg", "-y" "-i", arquivo, novo_arquivo])
             if resultado.returncode == 0:
                 os.remove(arquivo)
                 arquivo = novo_arquivo
@@ -294,6 +294,7 @@ def listar_playlists():
                 if encontrou_audio == False:
                     print("Nenhum áudio nessa playlist.")
 
+
 def add_audioplay():
     audios = carregar_dados()
     playlists = carregar_playlists()
@@ -333,10 +334,11 @@ def add_audioplay():
         salvar_playlists(playlists_atualizadas)
         print("Áudio adicionado a playlist!")
         
+        
 def retirar_audioplay():
     nome = input("Digite o nome da playlist: ")
     id_audio = input("Digite o ID do audio que deseja retirar: ")
-    playlists = carregar_playlists
+    playlists = carregar_playlists()
     encontrou_playlist = False
     encontrou_audio = False
     
@@ -365,6 +367,7 @@ def retirar_audioplay():
         
         salvar_playlists(playlists_atualizadas)
         print("Áudio retirado da playlist!")
+
 
 def excluir_playlist():
     nome = input("Digite o nome da playlist que deseja excluir: ")
