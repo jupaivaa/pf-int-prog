@@ -1,0 +1,23 @@
+Diário de IA - Projeto Final Int. Prog.
+
+Pergunta:
+É possível integrar o `yt-dlp` a um programa em Python para baixar apenas o áudio de vídeos?
+
+O que aprendi:
+Descobri que era possível utilizar o `yt-dlp` para realizar os downloads e o FFmpeg para converter os arquivos. Também entendi que o Python poderia controlar o funcionamento do programa por meio de módulos como o "os" e "subprocess".
+
+Pergunta:
+Como funcionam os módulos `os` e `subprocess`?
+
+O que aprendi: Aprendi que o módulo `os` permite interagir com o sistema operacional, como verificar se arquivos e pastas existem, criar diretórios e excluir arquivos. Já o `subprocess` permite executar programas e comandos externos pelo Python.
+
+Pergunta:
+Como funcionam os comandos de instrução utilizados para baixar e converter os áudios pelo Python?
+
+O que aprendi:
+Aprendi a função dos principais argumentos utilizados nos comandos, como `-x` que extrai o áudio, `--audio-format` que define o formato desejado, `-o` que define o caminho de saída, e `-i` utilizado para indicar o arquivo de entrada no FFmpeg. Também aprendi que o `returncode` permite verificar se a execução do comando apresentou erro.
+
+Pergunta:
+Como é a lógica de excluir uma linha de uma matriz e manter o resto salvo?
+
+O que aprendi: Aprendi que excluir para uma linha da matriz em uma posição específica é possível usar a função “.pop()”.

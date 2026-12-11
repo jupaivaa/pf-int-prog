@@ -1,7 +1,7 @@
 import os 
 import subprocess
 import csv
-#deus proteja esse código, q essa bomba funcione mds
+
 
 def carregar_dados():
     if not os.path.exists("dados/audios.csv"):
@@ -71,7 +71,7 @@ def baixar_audio():
     if not os.path.exists("audios"):
         os.mkdir("audios")
     id_audio = gerar_id()
-    caminho = "audios/audio_" + str(id_audio) + ".%(ext)s" #.%(ext)s significa
+    caminho = "audios/audio_" + str(id_audio) + ".%(ext)s"  #aqui é o modelo do yt-dlp, onde que ele deve salvar
     
     resultado = subprocess.run(["yt-dlp", "-x", "--audio-format", formato, "-o", caminho, link])
     if resultado.returncode != 0:
@@ -79,10 +79,10 @@ def baixar_audio():
         return
     
     
-    arquivo = "audios/audio_" + str(id_audio) + "." + formato
+    arquivo = "audios/audio_" + str(id_audio) + "." + formato #aqui é aonde o programa espera encontrar e utilizar
     if not os.path.exists(arquivo):
         print("O arquivo não foi encontrado após download.")
-        return #esses returns "vazios" servem para a função terminar imediatamente e não ficar rodando infinitamente procurando ou registrando algo q n existe ok
+        return 
     print("Download concluído com sucesso!")
     
     titulo = input("Digite o titulo: ")
@@ -161,7 +161,7 @@ def editar_audio():
         nota = float(input("Nova nota de 1 a 5: "))
         
         while nota < 1 or nota > 5:
-            print("Nota inválida! Digite omente números de 1 a 5. ")
+            print("Nota inválida! Digite somente números de 1 a 5. ")
             nota = float(input("Nova nota de 1 a 5: "))
             
         if nota >= 4.5:
@@ -172,7 +172,7 @@ def editar_audio():
         arquivo = audios[posicao][8]
         formato_antigo = audios[posicao][4]
         
-        if arquivo != "" and formato != formato_antigo:  #mariajuliapaivaalexandre pplmrds se lembre que esse "if arquivo != "" "" é pra não tentar converter arquivo se ele não existir
+        if arquivo != "" and formato != formato_antigo:  
             novo_arquivo = "audios/audio_" + id_pesquisa + "." + formato
             
             resultado = subprocess.run(["ffmpeg", "-y", "-i", arquivo, novo_arquivo])
@@ -187,7 +187,6 @@ def editar_audio():
         salvar_dados(audios)
         print("Áudio editado com sucesso!")
         
-#função de excluir áudio, criar playlist/pasta, e talvez outra se tallys sugerir. Próxima a ser criada tem que ser a de excluir!!
 
 def excluir_audio():
     id_pesquisa = input("Digite o ID do áudio que deseja excluir: ")
@@ -244,7 +243,7 @@ def carregar_playlists(): #aq ela abre e transforma as linha em matriz
 
 
 
-def salvar_playlists(playlists): #aq ela tá gravando tudo, a matriz q ela recebeu no csv viu lesada
+def salvar_playlists(playlists): #aq ela tá gravando tudo, a matriz q ela recebeu no csv 
     with open("dados/playlists.csv", "w", newline="") as arq:
         escritor = csv.writer(arq)
         escritor.writerows(playlists)
